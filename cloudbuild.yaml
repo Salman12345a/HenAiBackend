@@ -1,0 +1,52 @@
+# Google Cloud Build configuration for HenAi Backend
+steps:
+  # Build the Docker image
+  - name: 'gcr.io/cloud-builders/docker'
+    args: [
+      'build',
+      '-t', 'gcr.io/$PROJECT_ID/henai-backend:$COMMIT_SHA',
+      '-t', 'gcr.io/$PROJECT_ID/henai-backend:latest',
+      '.'
+    ]
+
+  # Push the Docker image to Container Registry
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', 'gcr.io/$PROJECT_ID/henai-backend:$COMMIT_SHA']
+
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', 'gcr.io/$PROJECT_ID/henai-backend:latest']
+
+  # Deploy to Cloud Run
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: gcloud
+    args: [
+      'run', 'deploy', 'henai-backend',
+      '--image', 'gcr.io/$PROJECT_ID/henai-backend:$COMMIT_SHA',
+      '--region', 'asia-south1',
+      '--platform', 'managed',
+      '--allow-unauthenticated',
+      '--port', '3000',
+      '--memory', '1Gi',
+      '--cpu', '1000m',
+      '--max-instances', '10',
+      '--min-instances', '0',
+      '--concurrency', '80',
+      '--timeout', '300s',
+      '--cpu-throttling',
+      '--execution-environment', 'gen2',
+      '--set-env-vars', 'NODE_ENV=production,PORT=3000,GCP_PROJECT_ID=henai-473304,GCP_STORAGE_BUCKET=henaiofficial,API_VERSION=v1,LOG_LEVEL=info',
+      '--set-secrets', 'MONGODB_URI=mongodb-uri:latest,ADMIN_PASSWORD=admin-password:latest'
+    ]
+
+# Store images in Container Registry
+images:
+  - 'gcr.io/$PROJECT_ID/henai-backend:$COMMIT_SHA'
+  - 'gcr.io/$PROJECT_ID/henai-backend:latest'
+
+# Build options
+options:
+  logging: CLOUD_LOGGING_ONLY
+  machineType: 'E2_HIGHCPU_8'
+
+# Timeout for the entire build
+timeout: '1200s'
