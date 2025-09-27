@@ -1,66 +1,13 @@
-import AdminJS from 'adminjs';
-import AdminJSFastify from '@adminjs/fastify';
-import AdminJSMongoose from '@adminjs/mongoose';
+// AdminJS configuration - temporarily disabled due to missing packages
 import { FastifyInstance } from 'fastify';
-import { Style } from '../models/Style';
-import { config } from '../config/environment';
 
-// Register the mongoose adapter
-AdminJS.registerAdapter(AdminJSMongoose);
-
-// Minimal AdminJS configuration
-const adminOptions = {
-  rootPath: '/admin',
-  branding: {
-    companyName: 'HenAi Admin Panel',
-  },
-  resources: [
-    {
-      resource: Style,
-      options: {
-        listProperties: ['title', 'category', 'isActive', 'createdAt'],
-        showProperties: ['title', 'description', 'prompt', 'category', 'imageUrl', 'isActive', 'metadata', 'createdAt', 'updatedAt'],
-        editProperties: ['title', 'description', 'prompt', 'category', 'isActive', 'sortOrder', 'metadata'],
-        filterProperties: ['title', 'category', 'isActive'],
-        properties: {
-          category: {
-            availableValues: [
-              { value: 'objects', label: 'Objects 🎨' },
-              { value: 'female', label: 'Female 👩' },
-              { value: 'male', label: 'Male 👨' },
-            ],
-          },
-          'metadata.difficulty': {
-            availableValues: [
-              { value: 'Easy', label: 'Easy' },
-              { value: 'Medium', label: 'Medium' },
-              { value: 'Hard', label: 'Hard' },
-            ],
-          },
-        },
-      },
-    },
-  ],
-};
-
-// Create AdminJS instance
-const admin = new AdminJS(adminOptions);
-
-// Build and register AdminJS router
-export async function buildAdminRouter(fastify: FastifyInstance) {
-  await fastify.register(AdminJSFastify.buildRouter(admin), {
-    authenticate: async () => {
-      // Simple authentication - in production, use proper auth
-      return {
-        email: config.admin.email,
-        title: 'HenAi Admin',
-      };
-    },
-    cookieName: 'henai-admin-session',
-    cookiePassword: 'henai-admin-secret-key-change-in-production',
+// Placeholder simple admin setup function
+export async function buildAdminRouter(app: FastifyInstance) {
+  // AdminJS setup will be implemented once packages are properly installed
+  console.log('Simple admin panel setup - temporarily disabled');
+  
+  // Simple admin route for now
+  app.get('/admin/simple', async (request, reply) => {
+    return { message: 'Simple admin panel - coming soon' };
   });
-
-  console.log('✅ AdminJS registered at /admin');
 }
-
-export { admin };
