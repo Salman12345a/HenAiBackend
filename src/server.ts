@@ -8,7 +8,7 @@ import path from 'path';
 import { config, isDevelopment } from './config/environment';
 import { database } from './config/database';
 import { errorHandler, notFoundHandler, requestLogger } from './middleware/errorHandler';
-import { rateLimiter } from './middleware/rateLimiter';
+// import { rateLimiter } from './middleware/rateLimiter'; // Disabled
 // import { categoryRoutes } from './routes/categories'; // Removed - using hardcoded categories
 import { styleRoutes } from './routes/styles';
 import { systemRoutes } from './routes/system';
@@ -126,8 +126,8 @@ async function setupServer() {
       fastify.addHook('preHandler', requestLogger);
     }
 
-    // Add rate limiting
-    fastify.addHook('preHandler', rateLimiter.middleware());
+    // Rate limiting disabled
+    // fastify.addHook('preHandler', rateLimiter.middleware());
 
     // Register API routes
     // Categories are now hardcoded - no category routes needed

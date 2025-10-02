@@ -1,4 +1,4 @@
-// Hardcoded categories for HenAi - Objects, Female, Male
+// Hardcoded categories for HenAi - Objects, Female, Male only
 export interface HardcodedCategory {
   id: string;
   name: string;

@@ -92,7 +92,7 @@ export class StyleController {
     try {
       const {
         page = 1,
-        limit = 20,
+        limit = 1000, // Increased default limit to get all styles
         category,
         active,
         difficulty,
@@ -325,17 +325,7 @@ export class StyleController {
         styleData = request.body as any;
       }
 
-      // Check if image is required and missing
-      if (!imageFile) {
-        return reply.status(400).send({
-          success: false,
-          error: {
-            code: 'IMAGE_REQUIRED',
-            message: 'Image file is required for style creation',
-          },
-          timestamp: new Date().toISOString(),
-        });
-      }
+      // Image is optional - styles can be created without images
 
       // Validate the style data
       const { error, value } = createStyleSchema.validate(styleData);

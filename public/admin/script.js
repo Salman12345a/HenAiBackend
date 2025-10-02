@@ -4,11 +4,16 @@ let filteredStyles = [];
 let currentEditingId = null;
 let deleteStyleId = null;
 
-// API Base URL
-const API_BASE = '/api/v1';
+// API Base URL - Use absolute URL for production deployment
+const API_BASE = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' 
+  ? '/api/v1' 
+  : `${window.location.protocol}//${window.location.host}/api/v1`;
 
 // Initialize the app
 document.addEventListener('DOMContentLoaded', function() {
+    console.log('🚀 Admin Panel Initialized');
+    console.log('📍 API Base URL:', API_BASE);
+    console.log('🌐 Current Location:', window.location.href);
     loadInitialData();
 });
 
@@ -31,8 +36,16 @@ async function loadInitialData() {
 // Load system stats
 async function loadStats() {
     try {
+        console.log('📊 Loading stats from:', `${API_BASE}/styles?limit=1`);
         const response = await fetch(`${API_BASE}/styles?limit=1`);
+        console.log('📊 Stats response status:', response.status);
+        
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+        }
+        
         const data = await response.json();
+        console.log('📊 Stats data received:', data);
         
         if (data.success) {
             // Get total styles count
@@ -102,19 +115,28 @@ async function checkServerHealth() {
 // Load all styles
 async function loadStyles() {
     try {
+        console.log('🎨 Loading styles from:', `${API_BASE}/styles?limit=100`);
         const response = await fetch(`${API_BASE}/styles?limit=100`);
+        console.log('🎨 Styles response status:', response.status);
+        
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+        }
+        
         const data = await response.json();
+        console.log('🎨 Styles data received:', data);
         
         if (data.success) {
             allStyles = data.data;
             filteredStyles = [...allStyles];
             renderStylesTable();
         } else {
+            console.error('❌ Failed to load styles - API returned success: false');
             showToast('Failed to load styles', 'error');
         }
     } catch (error) {
-        showToast('Error loading styles', 'error');
-        console.error('Error loading styles:', error);
+        console.error('❌ Error loading styles:', error);
+        showToast(`Error loading styles: ${error.message}`, 'error');
     }
 }
 

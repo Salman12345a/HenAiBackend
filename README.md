@@ -55,11 +55,8 @@ React Native App ↔ Fastify API ↔ MongoDB ↔ GCP Cloud Storage
 
 4. **Database Setup**
    ```bash
-   # Run migration to populate initial data
-   npm run migrate
-   
-   # Or run full seed (includes test data)
-   npm run seed
+   # Database will be automatically initialized when you start the server
+   # Create styles manually through the API or admin interface
    ```
 
 5. **Start Development Server**
@@ -74,9 +71,10 @@ React Native App ↔ Fastify API ↔ MongoDB ↔ GCP Cloud Storage
    docker-compose up -d
    ```
 
-2. **Run Migration**
+2. **Access the Application**
    ```bash
-   docker-compose exec henai-backend npm run migrate
+   # API will be available at http://localhost:3000
+   # Create styles through the API endpoints
    ```
 
 ## 🌐 API Endpoints
@@ -226,8 +224,7 @@ npm run test:coverage
 - `npm start` - Start production server
 - `npm run dev` - Start development server with hot reload
 - `npm run build` - Build TypeScript to JavaScript
-- `npm run migrate` - Run database migration
-- `npm run seed` - Run database seeding (includes migration)
+- `npm run create-style` - Create styles manually through API
 - `npm test` - Run tests
 - `npm run lint` - Run ESLint
 - `npm run lint:fix` - Fix ESLint issues

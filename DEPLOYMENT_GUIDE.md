@@ -31,11 +31,8 @@ npm install
 
 ### 3. Setup Database
 ```bash
-# Run migration to populate initial data
-npm run migrate
-
-# Or run full seed (includes test data)
-npm run seed
+# Database will be automatically initialized when you start the server
+# Create styles manually through the API or admin interface
 ```
 
 ### 4. Start Development Server
@@ -56,8 +53,8 @@ npm run dev
 # Start all services
 docker-compose up -d
 
-# Run migration
-docker-compose exec henai-backend npm run migrate
+# Database will be automatically initialized
+# Create styles through the API
 
 # View logs
 docker-compose logs -f henai-backend

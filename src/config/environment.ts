@@ -23,10 +23,10 @@ interface Config {
   cors: {
     origin: string[];
   };
-  rateLimit: {
-    max: number;
-    windowMs: number;
-  };
+  // rateLimit: {
+  //   max: number;
+  //   windowMs: number;
+  // };
   admin: {
     email: string;
     password: string;
@@ -66,12 +66,15 @@ export const config: Config = {
     keyFilename: process.env.GOOGLE_APPLICATION_CREDENTIALS || path.join(process.cwd(), 'gcp-service-account.json'),
   },
   cors: {
-    origin: process.env.CORS_ORIGIN?.split(',') || ['http://localhost:3000'],
+    origin: process.env.CORS_ORIGIN?.split(',') || [
+      'http://localhost:3000',
+      'https://henai-backend-b4ruhfkf3a-el.a.run.app'
+    ],
   },
-  rateLimit: {
-    max: parseInt(process.env.RATE_LIMIT_MAX || '100', 10),
-    windowMs: parseInt(process.env.RATE_LIMIT_WINDOW || '900000', 10), // 15 minutes
-  },
+  // rateLimit: {
+  //   max: parseInt(process.env.RATE_LIMIT_MAX || '100', 10),
+  //   windowMs: parseInt(process.env.RATE_LIMIT_WINDOW || '900000', 10), // 15 minutes
+  // },
   admin: {
     email: process.env.ADMIN_EMAIL || 'admin@henai.com',
     password: process.env.ADMIN_PASSWORD || 'admin123',
