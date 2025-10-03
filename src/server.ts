@@ -9,7 +9,7 @@ import { config, isDevelopment } from './config/environment';
 import { database } from './config/database';
 import { errorHandler, notFoundHandler, requestLogger } from './middleware/errorHandler';
 // import { rateLimiter } from './middleware/rateLimiter'; // Disabled
-// import { categoryRoutes } from './routes/categories'; // Removed - using hardcoded categories
+import { categoryRoutes } from './routes/categories';
 import { styleRoutes } from './routes/styles';
 import { systemRoutes } from './routes/system';
 // import { buildAdminRouter } from './admin/adminConfigSimple'; // Disabled due to Node.js v21 compatibility
@@ -130,7 +130,7 @@ async function setupServer() {
     // fastify.addHook('preHandler', rateLimiter.middleware());
 
     // Register API routes
-    // Categories are now hardcoded - no category routes needed
+    await fastify.register(categoryRoutes, { prefix: `/api/${config.server.apiVersion}/categories` });
     await fastify.register(styleRoutes, { prefix: `/api/${config.server.apiVersion}/styles` });
     await fastify.register(systemRoutes, { prefix: `/api/${config.server.apiVersion}` });
 

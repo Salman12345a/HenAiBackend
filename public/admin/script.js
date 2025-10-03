@@ -1,6 +1,7 @@
 // Global variables
 let allStyles = [];
 let filteredStyles = [];
+let allCategories = [];
 let currentEditingId = null;
 let deleteStyleId = null;
 
@@ -22,6 +23,7 @@ async function loadInitialData() {
     showLoading(true);
     try {
         await Promise.all([
+            loadCategories(),
             loadStats(),
             loadStyles()
         ]);
@@ -31,6 +33,68 @@ async function loadInitialData() {
     } finally {
         showLoading(false);
     }
+}
+
+// Load categories from API
+async function loadCategories() {
+    try {
+        console.log('📁 Loading categories from:', `${API_BASE}/categories`);
+        const response = await fetch(`${API_BASE}/categories`);
+        console.log('📁 Categories response status:', response.status);
+        
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+        }
+        
+        const data = await response.json();
+        console.log('📁 Categories data received:', data);
+        
+        if (data.success) {
+            allCategories = data.data;
+            updateCategoryDropdowns();
+        } else {
+            console.error('❌ Failed to load categories - API returned success: false');
+            showToast('Failed to load categories', 'error');
+        }
+    } catch (error) {
+        console.error('❌ Error loading categories:', error);
+        showToast(`Error loading categories: ${error.message}`, 'error');
+        // Fallback to hardcoded categories if API fails
+        allCategories = [
+            { id: 'objects', name: 'objects', displayName: 'Objects', icon: '🎨' },
+            { id: 'female', name: 'female', displayName: 'Female', icon: '👩' },
+            { id: 'male', name: 'male', displayName: 'Male', icon: '👨' },
+            { id: 'kid', name: 'kid', displayName: 'Kid (0-6)', icon: '👶' },
+            { id: 'twez', name: 'twez', displayName: 'Twez (7-16)', icon: '🧒' },
+            { id: 'teen', name: 'teen', displayName: 'Teen (13-18)', icon: '🧑' }
+        ];
+        updateCategoryDropdowns();
+    }
+}
+
+// Update category dropdowns with loaded categories
+function updateCategoryDropdowns() {
+    // Update filter dropdown
+    const categoryFilter = document.getElementById('categoryFilter');
+    categoryFilter.innerHTML = '<option value="">All Categories</option>';
+    
+    allCategories.forEach(category => {
+        const option = document.createElement('option');
+        option.value = category.name;
+        option.textContent = `${category.icon} ${category.displayName}`;
+        categoryFilter.appendChild(option);
+    });
+    
+    // Update modal dropdown
+    const styleCategory = document.getElementById('styleCategory');
+    styleCategory.innerHTML = '<option value="">Select Category</option>';
+    
+    allCategories.forEach(category => {
+        const option = document.createElement('option');
+        option.value = category.name;
+        option.textContent = `${category.icon} ${category.displayName}`;
+        styleCategory.appendChild(option);
+    });
 }
 
 // Load system stats
@@ -56,7 +120,7 @@ async function loadStats() {
             
             document.getElementById('totalStyles').textContent = totalStyles;
             document.getElementById('activeStyles').textContent = activeStyles;
-            document.getElementById('totalCategories').textContent = '3'; // Hardcoded categories
+            document.getElementById('totalCategories').textContent = allCategories.length;
             
             // Check server health
             await checkServerHealth();
@@ -568,7 +632,10 @@ function getCategoryIcon(category) {
     const icons = {
         'objects': '🎨',
         'female': '👩',
-        'male': '👨'
+        'male': '👨',
+        'kid': '👶',
+        'twez': '🧒',
+        'teen': '🧑'
     };
     return icons[category] || '📁';
 }

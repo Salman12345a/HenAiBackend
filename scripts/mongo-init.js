@@ -58,6 +58,39 @@ const initialCategories = [
     sortOrder: 3,
     createdAt: new Date(),
     updatedAt: new Date()
+  },
+  {
+    id: 'kid',
+    name: 'kid',
+    displayName: 'Kid (0-6)',
+    icon: '👶',
+    description: 'Kid portrait styles and transformations for ages 0-6',
+    isActive: true,
+    sortOrder: 4,
+    createdAt: new Date(),
+    updatedAt: new Date()
+  },
+  {
+    id: 'twez',
+    name: 'twez',
+    displayName: 'Twez (7-16)',
+    icon: '🧒',
+    description: 'Tween portrait styles and transformations for ages 7-16',
+    isActive: true,
+    sortOrder: 5,
+    createdAt: new Date(),
+    updatedAt: new Date()
+  },
+  {
+    id: 'teen',
+    name: 'teen',
+    displayName: 'Teen (13-18)',
+    icon: '🧑',
+    description: 'Teen portrait styles and transformations for ages 13-18',
+    isActive: true,
+    sortOrder: 6,
+    createdAt: new Date(),
+    updatedAt: new Date()
   }
 ];
 
